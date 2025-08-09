@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vishal Ingle - Java Full Stack Developer</title>
+<style>
+  /* Reset & base */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(-45deg, #000000, #001f3f, #003366, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 20s ease infinite;
+    color: white;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  /* Floating logos container */
+  .bg-icons {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-icons img {
+    position: absolute;
+    width: 70px;
+    opacity: 0.1;
+    animation: floatUp 15s linear infinite;
+  }
+  @keyframes floatUp {
+    0% {
+      transform: translateY(110vh) rotate(0deg);
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.15;
+    }
+    100% {
+      transform: translateY(-120vh) rotate(360deg);
+      opacity: 0.1;
+    }
+  }
+
+  /* Position different logos with delay & horizontal offset */
+  .logo1 { left: 10%; animation-delay: 0s; }
+  .logo2 { left: 40%; animation-delay: 5s; }
+  .logo3 { left: 70%; animation-delay: 10s; }
+  .logo4 { left: 90%; animation-delay: 7s; }
+
+  /* Container & content */
+  header, section, footer {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 20px;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0099ff;
+  }
+  header .logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #00ccff;
+  }
+  header .subtitle {
+    color: #0099ff;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-top: 4px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+  }
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+  nav a:hover {
+    color: #00ccff;
+  }
+
+  /* Hero Section */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+  }
+  .hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    color: #00ccff;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 28px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn {
+    display: inline-block;
+    background-color: #0056b3;
+    color: white;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,153,255,0.4);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background-color: #00aaff;
+    box-shadow: 0 6px 18px rgba(0,204,255,0.6);
+  }
+
+  /* Sections */
+  h2.section-title {
+    font-size: 2rem;
+    color: #00ccff;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #0099ff;
+    display: inline-block;
+    padding-bottom: 6px;
+  }
+  p, li {
+    line-height: 1.6;
+  }
+
+  /* About */
+  #about p {
+    max-width: 700px;
+    margin: auto;
+  }
+
+  /* Skills */
+  #skills .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  #skills .skill-list span {
+    background: #0056b3;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(0,102,204,0.5);
+  }
+
+  /* Projects */
+  #projects .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 24px;
+  }
+  #projects .project-card {
+    background: rgba(0,102,204,0.15);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease;
+  }
+  #projects .project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 28px rgba(0,102,204,0.7);
+  }
+  #projects h3 {
+    color: #00ccff;
+    margin-bottom: 10px;
+  }
+
+  /* Hobbies */
+  #hobbies p {
+    max-width: 700px;
+    margin: auto;
+  }
+
+  /* Contact */
+  #contact {
+    text-align: center;
+  }
+  #contact a {
+    color: #00aaff;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  #contact a:hover {
+    text-decoration: underline;
+  }
+  #contact p {
+    margin: 8px 0;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #004080;
+    font-size: 0.9rem;
+    color: #0066cc;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header {
+      flex-direction: column;
+      gap: 8px;
+    }
+    nav ul {
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating logos background -->
+<div class="bg-icons" aria-hidden="true">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Logo" class="logo1" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL Logo" class="logo2" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Logo" class="logo3" />
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL Logo" class="logo4" />
+</div>
+
+<header>
+  <div>
+    <h1 class="logo">Vishal Ingle</h1>
+    <div class="subtitle">Java Full Stack Developer</div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#about" tabindex="0">About</a></li>
+      <li><a href="#skills" tabindex="0">Skills</a></li>
+      <li><a href="#projects" tabindex="0">Projects</a></li>
+      <li><a href="#hobbies" tabindex="0">Hobbies</a></li>
+      <li><a href="#contact" tabindex="0">Contact</a></li>
+      <li><a href="Vishal_Ingle_resume.pdf" download="Vishal_Ingle_Resume" class="btn" tabindex="0">Resume</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Introduction">
+  <h2>Java Full Stack Developer | 3+ Years Experience</h2>
+  <p>Building scalable backend systems and stunning frontends with Java, Spring Boot, and modern JavaScript frameworks.</p>
+  <a href="#projects" class="btn" tabindex="0">View My Work</a>
+  <a href="Vishal_Ingle_resume.pdf" download="Vishal_Ingle_Resume" class="btn" tabindex="0" style="margin-left:12px;">Download Resume</a>
+</section>
+
+<section id="about" aria-label="About Me">
+  <h2 class="section-title">About Me</h2>
+  <p>Hello! I’m Vishal Ingle, a passionate Java Full Stack Developer with <strong>3+ years of experience</strong> in microservices, Spring Boot, and AWS. I specialize in building end-to-end web applications that are reliable, scalable, and user-friendly.</p>
+</section>
+
+<section id="skills" aria-label="Skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skill-list" role="list">
+    <span role="listitem">Java</span>
+    <span role="listitem">Spring Boot</span>
+    <span role="listitem">Microservices</span>
+    <span role="listitem">JUnit & Mockito</span>
+    <span role="listitem">HTML, CSS, JavaScript</span>
+    <span role="listitem">React</span>
+    <span role="listitem">MySQL</span>
+    <span role="listitem">AWS</span>
+  </div>
+</section>
+
+<section id="projects" aria-label="Projects">
+  <h2 class="section-title">Projects</h2>
+  <div class="project-grid" role="list">
+    <article class="project-card" role="listitem">
+      <h3>E-commerce Platform</h3>
+      <p>Developed a microservices-based e-commerce platform using Spring Boot, AWS Elastic Beanstalk, and React.</p>
+    </article>
+    <article class="project-card" role="listitem">
+      <h3>Document Upload System</h3>
+      <p>Created a secure document upload/download service with AWS S3 integration and Spring Boot REST APIs.</p>
+    </article>
+  </div>
+</section>
+
+<section id="hobbies" aria-label="Hobbies">
+  <h2 class="section-title">Hobbies</h2>
+  <p>In my free time, I enjoy <strong>Reading</strong> — diving into technology books and fiction — and watching <strong>Movies</strong> to unwind and get inspired.</p>
+</section>
+
+<section id="contact" aria-label="Contact">
+  <h2 class="section-title">Contact</h2>
+  <p>Email: <a href="mailto:vishalingle782@gmail.com">vishalingle782@gmail.com</a></p>
+  <p>Phone: <a href="tel:+919834581384">+91 98345 81384</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/vishal-ingle-081099" target="_blank" rel="noopener noreferrer">linkedin.com/in/vishal-ingle-081099</a></p>
+  <p>GitHub: <a href="https://github.com/vishal781" target="_blank" rel="noopener noreferrer">github.com/vishal781</a></p>
+  <p><a href="Vishal_Ingle_resume.pdf" download="Vishal_Ingle_Resume" class="btn">Download Resume</a></p>
+</section>
+
+<footer>
+  <p>© 2025 Vishal Ingle. All rights reserved.</p>
+</footer>
+
+<script>
+  // Simple smooth scroll for nav links
+  document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
